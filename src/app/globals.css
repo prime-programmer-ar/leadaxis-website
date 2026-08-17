@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  /* Core neutrals */
+  --lx-ink-950: #05070f;
+  --lx-navy-900: #0a0f1f;
+  --lx-navy-800: #101830;
+  --lx-navy-700: #1b2544;
+  --lx-slate-500: #6b7690;
+  --lx-slate-300: #a6aec4;
+  --lx-fog-100: #f4f6fb;
+  --lx-white: #ffffff;
+
+  /* Brand */
+  --lx-cyan-400: #35d6e0;
+  --lx-cyan-500: #14b8c7;
+  --lx-indigo-500: #4c5ff2;
+  --lx-indigo-700: #2f3aa6;
+  --lx-amber-400: #f5b942;
+
+  /* Semantic */
+  --lx-success: #34d399;
+  --lx-danger: #f26d6d;
+
+  /* Gradients */
+  --lx-gradient-brand: linear-gradient(135deg, var(--lx-indigo-500), var(--lx-cyan-400));
+  --lx-gradient-dark: linear-gradient(180deg, var(--lx-ink-950) 0%, var(--lx-navy-900) 100%);
+
+  --background: var(--lx-fog-100);
+  --foreground: var(--lx-navy-900);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-lx-ink: var(--lx-ink-950);
+  --color-lx-navy-900: var(--lx-navy-900);
+  --color-lx-navy-800: var(--lx-navy-800);
+  --color-lx-navy-700: var(--lx-navy-700);
+  --color-lx-slate-500: var(--lx-slate-500);
+  --color-lx-slate-300: var(--lx-slate-300);
+  --color-lx-fog: var(--lx-fog-100);
+  --color-lx-white: var(--lx-white);
+  --color-lx-cyan: var(--lx-cyan-400);
+  --color-lx-cyan-500: var(--lx-cyan-500);
+  --color-lx-indigo: var(--lx-indigo-500);
+  --color-lx-indigo-700: var(--lx-indigo-700);
+  --color-lx-amber: var(--lx-amber-400);
+  --color-lx-success: var(--lx-success);
+  --color-lx-danger: var(--lx-danger);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--lx-cyan-400) 35%, transparent);
+  color: var(--lx-ink-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lx-cyan-400);
+  outline-offset: 2px;
+}
+
+.lx-gradient-text {
+  background: var(--lx-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lx-gradient-bg {
+  background: var(--lx-gradient-brand);
+}
+
+.lx-glow {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--lx-cyan-400) 35%, transparent);
+}
+
+.lx-glow-hover:hover {
+  box-shadow: 0 0 32px color-mix(in srgb, var(--lx-cyan-400) 55%, transparent);
+}
+
+.lx-glass {
+  background: color-mix(in srgb, var(--lx-navy-900) 72%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.lx-glass-light {
+  background: color-mix(in srgb, var(--lx-white) 78%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.lx-nav-shimmer {
+  position: relative;
+}
+
+.lx-nav-shimmer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--lx-indigo-500),
+    var(--lx-cyan-400),
+    var(--lx-indigo-500),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: lx-shimmer 6s linear infinite;
+}
+
+@keyframes lx-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes lx-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.lx-marquee-track {
+  animation: lx-marquee 40s linear infinite;
+}
+
+.lx-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lx-nav-shimmer::after,
+  .lx-marquee-track {
+    animation: none !important;
+  }
+}
